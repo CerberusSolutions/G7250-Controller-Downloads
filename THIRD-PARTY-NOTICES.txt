@@ -19,6 +19,11 @@ scheduler
 zustand
   Copyright (c) 2019 Paul Henschel
 
+ws
+  Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
+  Copyright (c) 2013 Arnout Kazemier and contributors
+  Copyright (c) 2016 Luigi Pinca and contributors
+
 tailwindcss
   Copyright (c) Tailwind Labs, Inc.
 
