@@ -88,7 +88,7 @@
       </div>
       <p id="ver">Windows 10 and 11, 64-bit. Free for personal, non-commercial use.</p>
       <div class="callout">
-        <p><b>This is an early test build.</b> It has been developed against a simulated radio and has not yet been tried on a real G7250. Expect some things not to work. That is what we want to find out.</p>
+        <p><b>This is an early test build.</b> It was developed against a simulated radio. On a real G7250, version 0.1.2 gave received audio, but its controls stayed grey and the link kept dropping. <b>Version 0.1.3 fixes the cause</b>, and we need to know how it does on a real radio.</p>
       </div>
       <figure>
         <img src="img/hero.png" width="1980" height="1170" alt="G7250 Controller tuned to 14.093.500 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
@@ -113,6 +113,7 @@
     <div class="wrap">
       <h2>New in Version 0.1.3</h2>
       <p>If the download button above still shows an earlier version, 0.1.3 is not out yet. Everything here has been tried on the simulated radio only.</p>
+      <p><b>The main change is the connection.</b> The app waited for a message that the real radio never sends, so it never took control. It no longer waits for it.</p>
       <div class="grid">
         <div class="card"><h3>Themes and Palettes</h3><p>Light, Dark and System themes for the whole app. Five more waterfall palettes: Paper, Fire, Ice, Viridis and Grey.</p></div>
         <div class="card"><h3>Power That Looks After Itself</h3><p>DIG Power lowers the transmit power while DIG is on, then puts it back. It is off until you switch it on. Each memory can carry its own power.</p></div>
@@ -172,16 +173,23 @@
   <section id="test">
     <div class="wrap">
       <h2>What to Test</h2>
+      <h3>First, with Version 0.1.3</h3>
       <ol>
-        <li><b>Connection:</b> does it connect and stay connected for ten minutes?</li>
+        <li><b>Connect</b> and leave it for at least 30 seconds. Does it stay connected?</li>
+        <li>Press <b>Debug</b>, then <b>Check Radio</b>, and let it finish.</li>
+        <li>Turn the radio's dial. Does the app follow?</li>
+        <li>Press <b>Save Report</b> and <a href="#report">send it to us</a>, even if everything works.</li>
+      </ol>
+      <h3>Then, If That Works</h3>
+      <ol>
         <li><b>Display:</b> do the panadapter and waterfall move, and do signals sit at the right frequency?</li>
-        <li><b>Tuning:</b> does the radio follow the app, and the app follow the radio's dial?</li>
+        <li><b>Tuning:</b> does the radio follow when you tune from the app?</li>
         <li><b>Receive:</b> is the audio clean? Do mode, FIL1 to FIL3, preamp, AGC and noise controls change the radio? Does the filter width slider change the sound, or only FIL1 to FIL3?</li>
         <li><b>VFO B:</b> select VFO B and tune from the app. Does VFO B move, or VFO A? Save a report while VFO B is still selected.</li>
         <li><b>S-meter in AM and FM</b> (version 0.1.3): tune to a steady signal and save a report in USB, then another on the same signal in AM. The report lists both meters, which lets us set the level correctly.</li>
       </ol>
       <div class="callout tx">
-        <p><b>Please stay on receive only for now.</b> Studies of older radio firmware suggest the radio may keep transmitting if the network link is lost. From version 0.1.2 the app has safeguards against this, but they have not been proven on a real radio. Leave <b>TX Locked</b> on, and do not press MOX or Tune.</p>
+        <p><b>Please stay on receive only for now.</b> Studies of older radio firmware suggest the radio may keep transmitting if the network link is lost. From version 0.1.2 the app has safeguards against this, but they have not been proven on a real radio. Leave <b>TX Locked</b> on, and do not press MOX or Tune. The TCI server is off by default and cannot transmit.</p>
       </div>
     </div>
   </section>

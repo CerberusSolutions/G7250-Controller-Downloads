@@ -2,7 +2,7 @@
 
 A lightweight Windows controller for the **Xiegu G7250**, with a live panadapter and waterfall.
 
-**Early test build. Not yet tried on a real G7250.**
+**Early test build. Not yet proven on a real G7250: please stay on receive only.**
 
 - **Download:** [Releases](https://github.com/CerberusSolutions/G7250-Controller-Downloads/releases)
 - **Install, set up the radio and what to test:** <https://cerberussolutions.github.io/G7250-Controller-Downloads/>
