@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G7250 Controller · Windows remote control for the Xiegu G7250</title>
+<meta name="description" content="A lightweight Windows controller for the Xiegu G7250 HF transceiver, with a live panadapter and waterfall over your network. Early test build.">
+<meta property="og:title" content="G7250 Controller">
+<meta property="og:description" content="A lightweight Windows controller for the Xiegu G7250, with a live panadapter and waterfall. Early test build.">
+<meta property="og:image" content="https://cerberussolutions.github.io/G7250-Controller-Downloads/img/hero.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png" type="image/png">
+<style>
+  /* The app's own colour tokens (src/renderer/src/index.css), so the page and the app match. */
+  :root {
+    color-scheme: light;
+    --bg: #eef1f5; --panel: #ffffff; --panel-2: #f1f4f8; --edge: #d3dae4;
+    --ink: #101828; --ink-2: #475467; --amber: #9a4f06; --cyan: #0b6f8e; --on-cyan: #ffffff; --red: #b42318;
+    --shadow: 0 24px 60px rgba(16, 24, 40, .16);
+    --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f14; --panel: #121821; --panel-2: #182130; --edge: #243044;
+      --ink: #e6edf3; --ink-2: #9fb0c3; --amber: #ffb020; --cyan: #4fd1ff; --on-cyan: #06222d; --red: #ff7a7a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink-2); font: 16px/1.6 var(--sans); }
+  a { color: var(--cyan); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); letter-spacing: -.03em; }
+  h1 span { font-weight: 300; }
+  h2 { font-size: 1.6rem; margin-bottom: .6rem; }
+  h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+  p { margin: .6rem 0; max-width: 46rem; }
+  b { color: var(--ink); font-weight: 600; }
+  code { font: .9em var(--mono); color: var(--ink); background: var(--panel-2); border: 1px solid var(--edge); border-radius: 4px; padding: 0 .35em; overflow-wrap: anywhere; }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+  header { background: var(--panel); border-bottom: 1px solid var(--edge); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding-top: .7rem; padding-bottom: .7rem; }
+  header img { width: 28px; height: 28px; }
+  header b { font-size: 1.05rem; }
+  .pill { font-size: .72rem; font-weight: 700; color: var(--amber); background: var(--panel-2); border: 1px solid var(--edge); border-radius: 4px; padding: .05rem .45rem; }
+  header a { margin-left: auto; }
+  .hero { padding: 3rem 0 1rem; }
+  .hero .tag { font-size: 1.18rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.4rem 0 .4rem; }
+  .btn { display: inline-block; padding: .7rem 1.2rem; border-radius: 8px; border: 1px solid var(--edge); background: var(--panel); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .btn:hover { border-color: var(--ink-2); }
+  .btn.primary { background: var(--cyan); border-color: var(--cyan); color: var(--on-cyan); }
+  figure { margin: 1.8rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 10px; box-shadow: var(--shadow); }
+  figcaption { font-size: .9rem; margin-top: .7rem; }
+  section { padding: 2.6rem 0 0; }
+  .callout { background: var(--panel); border: 1px solid var(--edge); border-left: 4px solid var(--amber); border-radius: 8px; padding: .8rem 1.1rem; margin: 1.4rem 0 0; }
+  .callout.tx { border-left-color: var(--red); }
+  .callout p { margin: .2rem 0; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); margin-top: 1rem; }
+  .card { background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 1rem 1.2rem; }
+  .card p { margin: 0; }
+  ol, ul { padding-left: 1.4rem; max-width: 46rem; }
+  li { margin: .45rem 0; }
+  footer { border-top: 1px solid var(--edge); margin-top: 3rem; padding: 1.6rem 0 2.4rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="icon.png" alt="" width="28" height="28">
+    <b>G7250 Controller</b> <span class="pill">Test Build</span>
+    <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>G7250 <span>Controller</span></h1>
+      <p class="tag">A lightweight Windows controller for the <b>Xiegu G7250</b>. It puts a live panadapter and waterfall on your PC, with the radio's controls beside them, over your own network.</p>
+      <div class="cta">
+        <a class="btn primary" id="get" href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/releases">Download for Windows</a>
+        <a class="btn" href="#setup">Set Up the Radio</a>
+      </div>
+      <p id="ver">Windows 10 and 11, 64-bit. Free for personal, non-commercial use.</p>
+      <div class="callout">
+        <p><b>This is an early test build.</b> It has been developed against a simulated radio and has not yet been tried on a real G7250. Expect some things not to work. That is what we want to find out.</p>
+      </div>
+      <figure>
+        <img src="img/hero.png" width="1983" height="1170" alt="G7250 Controller tuned to 14.093.500 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
+        <figcaption>The app connected to the simulated radio.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What It Does</h2>
+      <div class="grid">
+        <div class="card"><h3>Panadapter and Waterfall</h3><p>Click or drag to tune, drag the background to pan and the scale to zoom, from 4 to 384 kHz.</p></div>
+        <div class="card"><h3>Radio Controls</h3><p>Mode, filter width, VFO A/B, split, RIT, preamp, attenuator, AGC, noise reduction, CW and memories.</p></div>
+        <div class="card"><h3>Audio Both Ways</h3><p>Received audio on the PC's speakers, and transmit audio from the PC's microphone.</p></div>
+      </div>
+      <p>An amber <b>?</b> beside a control means the radio may ignore it. Reports on those are especially useful.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <ol>
+        <li>Download <b>G7250-Controller-Setup</b> from the <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/releases">releases page</a>. The installer is not code-signed, so your browser may hold it. In Edge, choose <b>⋯</b>, then <b>Keep</b>, then <b>Keep anyway</b>.</li>
+        <li>Run it. If Windows shows "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>. It installs for your user only and needs no administrator rights.</li>
+        <li>If the installer is blocked, use the <b>win-x64.zip</b> instead. Extract it anywhere and run <b>G7250 Controller.exe</b>.</li>
+      </ol>
+      <p>Remove it from Windows Settings › Apps, like any other program. Your settings stay in <code>%APPDATA%\G7250 Controller</code> until you delete that folder.</p>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div class="wrap">
+      <h2>Set Up the Radio</h2>
+      <ol>
+        <li>Update the radio to firmware <b>V2.0.1</b> or later if you can. Xiegu lists a fix for unstable network control in that version.</li>
+        <li>Connect the <b>LAN</b> port on the main unit to your router or switch. The app does not work over USB or Bluetooth yet.</li>
+        <li>On the radio, open <b>SYS › NETWORK</b>. Set an unused IPv4 address on your network, with your router as the gateway. Leave the port at <b>50001</b>.</li>
+        <li>Choose the <b>wfview</b> network mode, not HDSDR, and note the user name and password. The menu wording may differ between firmware versions.</li>
+        <li>Leave the CI-V address at its default, <b>0xA0</b>.</li>
+        <li>Close wfview or any other program using the radio. In the app's top bar, enter the radio's address, port, user name and password, then press <b>Connect</b>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="test">
+    <div class="wrap">
+      <h2>What to Test</h2>
+      <ol>
+        <li><b>Connection:</b> does it connect and stay connected for ten minutes?</li>
+        <li><b>Display:</b> do the panadapter and waterfall move, and do signals sit at the right frequency?</li>
+        <li><b>Tuning:</b> does the radio follow the app, and the app follow the radio's dial?</li>
+        <li><b>Receive:</b> is the audio clean? Do mode, filter, preamp, AGC and noise controls change the radio?</li>
+        <li><b>Transmit, last of all:</b> do power, SWR and ALC read correctly, and does the radio return to receive?</li>
+      </ol>
+      <div class="callout tx">
+        <p><b>Use a dummy load and low power for the first transmit tests.</b> Stay at the radio, ready to switch it off. The app's transmit buttons are locked until you unlock them, and it drops transmit after three minutes. Those safeguards have not been proven on a real radio. You need an amateur licence to transmit on air.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="report">
+    <div class="wrap">
+      <h2>Tell Us What Happened</h2>
+      <p>Send your notes to whoever gave you this link, or file a <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/issues/new?template=radio_report.yml">real radio report</a> on GitHub (needs a free account). Please include:</p>
+      <ul>
+        <li>the app version, shown beside its name, and the radio's firmware version from <b>SYS › SYSTEM INFO</b>;</li>
+        <li>what worked, what did not, and the exact words of any error in the top bar;</li>
+        <li>a screenshot of the whole window. Please leave passwords out.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Cerberus Systems. Provided as is, without warranty: see the <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/blob/main/LICENCE.md">licence</a>. Not affiliated with or endorsed by Xiegu or Radioddity. Xiegu and G7250 are trade marks of their owner.</p>
+    <p>Also from us: <a href="https://cerberussolutions.github.io/TRXController/">TRXController</a>, for the Whistler TRX scanners.</p>
+  </div>
+</footer>
+<script>
+// Point the button at the newest installer. Offline or before a release exists, it stays on the releases page.
+fetch('https://api.github.com/repos/CerberusSolutions/G7250-Controller-Downloads/releases/latest')
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+  .then((rel) => {
+    const exe = (rel.assets || []).find((a) => /Setup-.*\.exe$/.test(a.name));
+    if (!exe) return;
+    document.getElementById('get').href = exe.browser_download_url;
+    const date = new Date(rel.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('ver').textContent = `${rel.tag_name}, ${Math.round(exe.size / 1048576)} MB, published ${date}. Windows 10 and 11, 64-bit. Free for personal, non-commercial use.`;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
