@@ -88,11 +88,11 @@
       </div>
       <p id="ver">Windows 10 and 11, 64-bit. Free for personal, non-commercial use.</p>
       <div class="callout">
-        <p><b>This is an early test build.</b> It was developed against a simulated radio. On a real G7250, version 0.1.2 gave received audio, but its controls stayed grey and the link kept dropping. <b>Version 0.1.3 fixes the cause</b>, and we need to know how it does on a real radio.</p>
+        <p><b>This is an early test build.</b> It was developed against a simulated radio. On a real G7250, version 0.1.2 gave received audio, but its controls stayed grey and the link kept dropping. Version 0.1.3 fixed the cause, and a test site now reports that it connects and its controls respond. <b>Version 0.1.4 opens up transmit.</b> Transmit has not been tried on a real radio, so read <a href="#transmit">Before You Transmit</a> first.</p>
       </div>
       <figure>
-        <img src="img/hero.png" width="1980" height="1170" alt="G7250 Controller tuned to 14.093.500 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
-        <figcaption>Version 0.1.3 connected to the simulated radio.</figcaption>
+        <img src="img/hero.png" width="1980" height="1173" alt="G7250 Controller tuned to 14.093.500 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
+        <figcaption>Version 0.1.4 connected to the simulated radio.</figcaption>
       </figure>
     </div>
   </div>
@@ -103,16 +103,47 @@
       <div class="grid">
         <div class="card"><h3>Panadapter and Waterfall</h3><p>Click or drag to tune, drag the background to pan and the scale to zoom, from 4 to 384 kHz.</p></div>
         <div class="card"><h3>Radio Controls</h3><p>Mode, filter width, VFO A/B, split, RIT, preamp, attenuator, AGC, noise reduction, CW and memories.</p></div>
-        <div class="card"><h3>Audio Both Ways</h3><p>Received audio on the PC's speakers, and transmit audio from the PC's microphone.</p></div>
+        <div class="card"><h3>Audio Both Ways</h3><p>Received audio on the PC's speakers, and push to talk with the PC's microphone or the radio's own.</p></div>
       </div>
       <p>An amber <b>?</b> beside a control means the radio may ignore it. Reports on those are especially useful.</p>
+    </div>
+  </section>
+
+  <section id="transmit">
+    <div class="wrap">
+      <h2>Before You Transmit</h2>
+      <p>From version 0.1.4 you can transmit from the app. If the download button above still shows an earlier version, 0.1.4 is not out yet: stay on receive until it is.</p>
+      <div class="callout tx">
+        <p><b>Always have someone at the radio who can switch it off.</b> Studies of older firmware suggest the radio may keep transmitting if the network link is lost. The app has safeguards against this, but they have not been proven on a real radio. No app can help if the PC or the network stays down.</p>
+      </div>
+      <h3 style="margin-top:1.4rem">Your First Transmission</h3>
+      <ol>
+        <li>Connect a <b>dummy load</b>, not an aerial, and turn <b>RF Power</b> right down.</li>
+        <li>In the Transmit section, set <b>TX Audio</b> to <b>Radio Mic</b> or <b>PC Mic</b>. For PC Mic, press <b>Set LAN</b> if the app offers it, and check that <b>Mic In</b> moves when you speak.</li>
+        <li>Click <b>TX Locked</b>, so that it reads <b>TX Unlocked</b>. It locks again every time the app starts.</li>
+        <li>Hold <b>PTT</b> or the <b>Space bar</b> to talk, and let go to stop. <b>MOX</b> stays on until you press it again.</li>
+        <li>Check that the radio itself returns to receive when you let go.</li>
+      </ol>
+      <h3>What the App Does to Protect You</h3>
+      <ul>
+        <li>It repeats the stop command until the radio confirms it.</li>
+        <li>It stops after three minutes, if the PC microphone stops or is unplugged, if the PC goes to sleep, or if the app's window crashes.</li>
+        <li>If the link is lost while transmitting, a <b>red bar</b> tells you to check the radio. The app reconnects by itself to stop it.</li>
+        <li>Every connection begins by telling the radio to stop.</li>
+      </ul>
+      <p><b>If you see the red bar, look at the radio.</b> If it still shows TX, switch it off at the radio or its power supply.</p>
+      <p>You need the right licence to transmit on the air.</p>
+      <figure style="max-width:28rem">
+        <img src="img/transmit.png" width="450" height="840" loading="lazy" alt="The Transmit section while transmitting: TX Unlocked at the top, power, SWR and ALC meters, and a red PTT button reading Release To Stop">
+        <figcaption>Holding PTT, on the simulated radio.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section id="new">
     <div class="wrap">
       <h2>New in Version 0.1.3</h2>
-      <p>If the download button above still shows an earlier version, 0.1.3 is not out yet. Everything here has been tried on the simulated radio only.</p>
+      <p>Apart from the connection, everything here has been tried on the simulated radio only.</p>
       <p><b>The main change is the connection.</b> The app waited for a message that the real radio never sends, so it never took control. It no longer waits for it.</p>
       <div class="grid">
         <div class="card"><h3>Themes and Palettes</h3><p>Light, Dark and System themes for the whole app. Five more waterfall palettes: Paper, Fire, Ice, Viridis and Grey.</p></div>
@@ -173,7 +204,7 @@
   <section id="test">
     <div class="wrap">
       <h2>What to Test</h2>
-      <h3>First, with Version 0.1.3</h3>
+      <h3>First</h3>
       <ol>
         <li><b>Connect</b> and leave it for at least 30 seconds. Does it stay connected?</li>
         <li>Press <b>Debug</b>, then <b>Check Radio</b>, and let it finish.</li>
@@ -189,8 +220,15 @@
         <li><b>S-meter in AM and FM</b> (version 0.1.3): tune to a steady signal and save a report in USB, then another on the same signal in AM. The report lists both meters, which lets us set the level correctly.</li>
       </ol>
       <div class="callout tx">
-        <p><b>Please stay on receive only for now.</b> Studies of older radio firmware suggest the radio may keep transmitting if the network link is lost. From version 0.1.2 the app has safeguards against this, but they have not been proven on a real radio. Leave <b>TX Locked</b> on, and do not press MOX or Tune. The TCI server is off by default and cannot transmit.</p>
+        <p><b>Leave transmit until receive works,</b> and do these tests into a dummy load at low power. Read <a href="#transmit">Before You Transmit</a> first. Versions before 0.1.4 should stay on receive only.</p>
       </div>
+      <h3 style="margin-top:1.4rem">Last, Transmit (Version 0.1.4)</h3>
+      <ol>
+        <li><b>PTT:</b> hold it for a few seconds and let go. Does the radio transmit, and return to receive at once?</li>
+        <li><b>Microphones:</b> try Radio Mic, then PC Mic. Does each one reach the radio's power meter?</li>
+        <li><b>Lost link:</b> with a hand on the radio's power switch, hold PTT and pull the network cable. Does the radio stop by itself? If not, plug the cable back in. Does the app stop it? If it is still transmitting after 10 seconds, switch it off.</li>
+        <li>Press <b>Save Report</b> before you close the app, and note what the radio did in each test.</li>
+      </ol>
     </div>
   </section>
 
