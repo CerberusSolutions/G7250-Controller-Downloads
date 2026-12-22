@@ -119,7 +119,7 @@
       <h3 style="margin-top:1.4rem">Your First Transmission</h3>
       <ol>
         <li>Connect a <b>dummy load</b>, not an aerial, and turn <b>RF Power</b> right down.</li>
-        <li>In the Transmit section, set <b>TX Audio</b> to <b>Radio Mic</b> or <b>PC Mic</b>. For PC Mic, press <b>Set LAN</b> if the app offers it, and check that <b>Mic In</b> moves when you speak.</li>
+        <li>In the Transmit section, set <b>TX Audio</b> to <b>Radio Mic</b> or <b>PC Mic</b>. For PC Mic, press <b>Set LAN</b> if the app offers it, and check that <b>Mic In</b> moves when you speak. The radio may forget this setting when it restarts, so look for <b>Set LAN</b> each time.</li>
         <li>Click <b>TX Locked</b>, so that it reads <b>TX Unlocked</b>. It locks again every time the app starts.</li>
         <li>Hold <b>PTT</b> or the <b>Space bar</b> to talk, and let go to stop. <b>MOX</b> stays on until you press it again.</li>
         <li>Check that the radio itself returns to receive when you let go.</li>
@@ -222,6 +222,7 @@
       <div class="callout tx">
         <p><b>Leave transmit until receive works,</b> and do these tests into a dummy load at low power. Read <a href="#transmit">Before You Transmit</a> first. Versions before 0.1.4 should stay on receive only.</p>
       </div>
+      <p><b>If you used the filter width controls in 0.1.3 or earlier,</b> set each of those filters' widths again in 0.1.4. Earlier versions sent the radio the wrong value.</p>
       <h3 style="margin-top:1.4rem">Last, Transmit (Version 0.1.4)</h3>
       <ol>
         <li><b>PTT:</b> hold it for a few seconds and let go. Does the radio transmit, and return to receive at once?</li>
