@@ -6,7 +6,7 @@ body:
     attributes:
       label: App Version
       description: Shown beside the app's name.
-      placeholder: v0.1.0
+      placeholder: v0.1.1
     validations:
       required: true
   - type: input
@@ -23,6 +23,11 @@ body:
       options: [LAN (wfview mode), LAN (HDSDR mode)]
     validations:
       required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Radio Report
+      description: "In the app: Debug › Save Report, then drag the file in here. It has no user name or password, but this page is public, so read it first."
   - type: textarea
     id: notes
     attributes:

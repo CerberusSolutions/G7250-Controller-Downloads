@@ -154,12 +154,14 @@
   <section id="report">
     <div class="wrap">
       <h2>Tell Us What Happened</h2>
-      <p>Send your notes to whoever gave you this link, or file a <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/issues/new?template=radio_report.yml">real radio report</a> on GitHub (needs a free account). Please include:</p>
-      <ul>
-        <li>the app version, shown beside its name, and the radio's firmware version from <b>SYS › SYSTEM INFO</b>;</li>
-        <li>what worked, what did not, and the exact words of any error in the top bar;</li>
-        <li>a screenshot of the whole window. Please leave passwords out.</li>
-      </ul>
+      <p>From version 0.1.1 the app makes the report for you. Do this whether things worked or not, and before you close the app, because closing it clears the log.</p>
+      <ol>
+        <li>Press <b>Debug</b> in the top bar. Stay connected to the radio if you can, but it works without.</li>
+        <li>Type the radio's firmware version, from <b>SYS › SYSTEM INFO</b>, and what went wrong.</li>
+        <li>Press <b>Save Report</b> and choose where to keep it. If you are connected, the app first checks which commands the radio answers. That takes a few seconds, changes no settings and does not transmit.</li>
+        <li>Send the saved text file to whoever gave you this link, with a screenshot if something looks wrong. Or attach it to a <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/issues/new?template=radio_report.yml">real radio report</a> on GitHub (needs a free account).</li>
+      </ol>
+      <p>The report leaves out the radio's user name and password. It does contain the radio's address on your home network, its settings and whatever you typed. Reports on GitHub are public, so read the file first if you post it there.</p>
     </div>
   </section>
 </main>
