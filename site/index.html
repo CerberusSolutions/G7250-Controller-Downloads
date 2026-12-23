@@ -88,7 +88,7 @@
       </div>
       <p id="ver">Windows 10 and 11, 64-bit. Free for personal, non-commercial use.</p>
       <div class="callout">
-        <p><b>This is an early test build.</b> It was developed against a simulated radio. On a real G7250, version 0.1.2 gave received audio, but its controls stayed grey and the link kept dropping. Version 0.1.3 fixed the cause, and a test site now reports that it connects and its controls respond. <b>Version 0.1.4 opens up transmit.</b> Transmit has not been tried on a real radio, so read <a href="#transmit">Before You Transmit</a> first.</p>
+        <p><b>This is a test build, and it works with real G7250s.</b> Testers report that it connects, receives, shows the panadapter and waterfall, tunes, and changes mode and filter. <b>From version 0.1.4 you can also transmit.</b> We are still waiting for the first reports of transmitting from the app, so read <a href="#transmit">Before You Transmit</a> first.</p>
       </div>
       <figure>
         <img src="img/hero.png" width="1980" height="1173" alt="G7250 Controller tuned to 14.093.500 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
@@ -125,7 +125,7 @@
         <li>Check that the radio itself returns to receive when you let go.</li>
       </ol>
       <h3>Antenna Tuner (from Version 0.1.5)</h3>
-      <p>Press <b>ATU</b> to put the antenna tuner in or out; hold it for one second to tune. Tuning transmits, so unlock TX first and use low power. Tried on the simulated radio only.</p>
+      <p>Press <b>ATU</b> to put the antenna tuner in or out; hold it for one second to tune. Tuning transmits, so unlock TX first and use low power. Putting the tuner in and out works on a real radio; tell us how the tune itself goes.</p>
       <h3>What the App Does to Protect You</h3>
       <ul>
         <li>It repeats the stop command until the radio confirms it.</li>
@@ -156,7 +156,6 @@
   <section id="new">
     <div class="wrap">
       <h2>New in Version 0.1.3</h2>
-      <p>Apart from the connection, everything here has been tried on the simulated radio only.</p>
       <p><b>The main change is the connection.</b> The app waited for a message that the real radio never sends, so it never took control. It no longer waits for it.</p>
       <div class="grid">
         <div class="card"><h3>Themes and Palettes</h3><p>Light, Dark and System themes for the whole app. Five more waterfall palettes: Paper, Fire, Ice, Viridis and Grey.</p></div>
@@ -203,7 +202,7 @@
   <section id="tci">
     <div class="wrap">
       <h2>Use It with JTDX or Log4OM</h2>
-      <p>From version 0.1.3, programs that speak <b>TCI</b> can use the radio through this app, with no virtual serial port or audio cable. They get frequency, mode, split, meters and received audio. It has not yet been tried with JTDX, Log4OM or a real G7250, so tell us how you get on.</p>
+      <p>From version 0.1.3, programs that speak <b>TCI</b> can use the radio through this app, with no virtual serial port or audio cable. They get frequency, mode, split, meters and received audio. Tell us how you get on with JTDX or Log4OM.</p>
       <ol>
         <li>Connect to the radio, press <b>TCI</b> in the top bar and switch the server on. It is off until you do.</li>
         <li>In the other program, choose TCI as the radio and give it <code>127.0.0.1:40001</code>. In JTDX, choose <b>TCI Client RX1</b> and turn TCI audio on.</li>
