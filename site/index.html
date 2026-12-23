@@ -88,11 +88,11 @@
       </div>
       <p id="ver">Windows 10 and 11, 64-bit. Free for personal, non-commercial use.</p>
       <div class="callout">
-        <p><b>This is a test build, and it works with real G7250s.</b> Testers report that it connects, receives, shows the panadapter and waterfall, tunes, and changes mode and filter. <b>From version 0.1.4 you can also transmit.</b> We are still waiting for the first reports of transmitting from the app, so read <a href="#transmit">Before You Transmit</a> first.</p>
+        <p><b>This is a test build, and it works with real G7250s.</b> Testers report that it connects, receives, shows the panadapter and waterfall, tunes, and changes mode and filter. <b>From version 0.1.4 you can also transmit.</b> We are still waiting for the first reports of transmitting from the app, so read <a href="#transmit">Before You Transmit</a> first. <b>Version 0.1.7 adds FreeDV RADE digital voice and the Icom RC-28 knob:</b> see <a href="#new-017">what is new</a>.</p>
       </div>
       <figure>
-        <img src="img/hero.png" width="1980" height="1173" alt="G7250 Controller tuned to 14.093.500 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
-        <figcaption>Version 0.1.4 connected to the simulated radio.</figcaption>
+        <img src="img/hero.png" width="1980" height="1173" alt="G7250 Controller tuned to 14.074.000 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
+        <figcaption>Version 0.1.7 connected to the simulated radio.</figcaption>
       </figure>
     </div>
   </div>
@@ -104,8 +104,69 @@
         <div class="card"><h3>Panadapter and Waterfall</h3><p>Click or drag to tune, drag the background to pan and the scale to zoom, from 4 to 384 kHz.</p></div>
         <div class="card"><h3>Radio Controls</h3><p>Mode, filter width, VFO A/B, split, RIT, preamp, attenuator, AGC, noise reduction, CW and memories.</p></div>
         <div class="card"><h3>Audio Both Ways</h3><p>Received audio on the PC's speakers, and push to talk with the PC's microphone or the radio's own.</p></div>
+        <div class="card"><h3>FreeDV RADE Digital Voice</h3><p>RADE V1 and V2, decoded and sent by the PC, with a signal-to-noise meter. New in 0.1.7 and <a href="#rade">not yet tried on a real G7250</a>.</p></div>
+        <div class="card"><h3>Icom RC-28 Knob</h3><p>Plug one in to tune with a real knob. Its buttons change step, mode, RIT and band, and its TX button is push to talk.</p></div>
+        <div class="card"><h3>Works with Other Programs</h3><p>JTDX, Log4OM and other TCI programs can follow and tune the radio, and hear it. Receive only.</p></div>
       </div>
       <p>An amber <b>?</b> beside a control means the radio may ignore it. Reports on those are especially useful.</p>
+    </div>
+  </section>
+
+  <section id="new-017">
+    <div class="wrap">
+      <h2>New in Version 0.1.7</h2>
+      <div class="grid">
+        <div class="card"><h3>FreeDV RADE, V1 and V2</h3><p>Digital voice on HF, using FreeDV's own software built into the app. No other program or audio cable is needed. See <a href="#rade">how to use it</a>.</p></div>
+        <div class="card"><h3>Icom RC-28 Knob</h3><p>Tuning, two programmable buttons and push to talk. No driver and nothing to set up. See <a href="#rc28">how it works</a>.</p></div>
+        <div class="card"><h3>PTT Countdown</h3><p>The PTT button shows how long you have left before the transmit timeout, for example <b>Release To Stop (176s)</b>. The old red line under the controls has gone.</p></div>
+        <div class="card"><h3>Safer Transmit</h3><p>Locking TX now stops a transmission at once, however it was started. Unplugging the RC-28, or switching it off in the app, does too.</p></div>
+        <div class="card"><h3>About Window</h3><p>Click the version beside the title, then <b>About</b>, for the terms of use, disclaimers and thanks.</p></div>
+        <div class="card"><h3>TCI Crash Fixed</h3><p>A long message from a TCI program, 32 characters or more, could stop the app with an error. It no longer does.</p></div>
+      </div>
+      <p>Also changed: one <b>FM</b> button now steps through NFM, FM and WFM, the radio's three FM filters. That made room for the RADE button.</p>
+    </div>
+  </section>
+
+  <section id="rade">
+    <div class="wrap">
+      <h2>FreeDV RADE Digital Voice (from Version 0.1.7)</h2>
+      <p><a href="https://freedv.org/">FreeDV</a> RADE is digital voice for HF that fits in an ordinary sideband channel. The radio stays in sideband with DIG on, and the PC does the rest. It turns what the radio hears into speech, and your PC microphone into the RADE signal.</p>
+      <div class="callout tx">
+        <p><b>RADE has not been tried on a real G7250.</b> It works against the simulated radio, with test signals made by FreeDV's own software. Whether the real radio's audio is clean enough to decode, and whether it accepts the PC's transmit audio with DIG on, is not known yet. Please tell us what you find.</p>
+      </div>
+      <h3 style="margin-top:1.4rem">Receive</h3>
+      <ol>
+        <li>Open the mode buttons and press <b>RADE</b>. The app sets sideband, DIG and FIL1 on the radio for you.</li>
+        <li>Press <b>RADE</b> again to swap between <b>V2</b> and <b>V1</b>. V2 uses upper sideband on every band. V1 uses the usual sideband for the band.</li>
+        <li>Tune to a RADE signal. The <b>SNR</b> meter beside the S-meter shows <b>Searching</b>, then <b>Sync</b> with the signal-to-noise ratio in dB. It prompts you to tune up or down if a V2 signal is off frequency.</li>
+        <li>A V2 signal carries the sender's callsign, which shows beside the meter. V1 signals do not carry one.</li>
+      </ol>
+      <h3>Transmit</h3>
+      <ol>
+        <li>Read <a href="#transmit">Before You Transmit</a>, and use a dummy load and low power the first time.</li>
+        <li>Set <b>TX Audio</b> to <b>PC Mic</b>. RADE cannot use the radio's own microphone.</li>
+        <li>Type your callsign under <b>My Callsign</b> in the mode buttons. It is sent with a V2 signal.</li>
+        <li>Hold <b>PTT</b> to talk. When you let go, the app sends RADE's short end-of-over marker and then stops. That takes about a third of a second, and never more than 0.7 seconds.</li>
+      </ol>
+      <p>RADE transmit follows the same rules as every other transmission: TX must be unlocked, and every safeguard below still applies.</p>
+      <figure>
+        <img src="img/rade.png" width="1980" height="1173" loading="lazy" alt="G7250 Controller in RADE V2 on 14.236.000 MHz: the SNR meter beside the S-meter reads Sync at 18 dB with a callsign, and a narrow signal sits under the filter on the panadapter and waterfall">
+        <figcaption>RADE V2 in sync on a test signal from the simulated radio.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="rc28">
+    <div class="wrap">
+      <h2>Icom RC-28 Knob (from Version 0.1.7)</h2>
+      <p>Plug an Icom RC-28 into a USB port and the app finds it. It needs no driver. This works with a real RC-28.</p>
+      <ul>
+        <li><b>The knob</b> tunes by the step underlined in the frequency.</li>
+        <li><b>F1 and F2</b> each have a press action and a hold action. They start as Fast Tuning and Next Mode, and RIT and Band Up. Choose others under <b>RC-28</b> in the top bar.</li>
+        <li><b>The lights</b> show Link when the radio is connected, and TX when the radio is transmitting.</li>
+        <li><b>The TX button</b> is push to talk, on the same rules as the Space bar. TX must be unlocked and the app's window must be in front. There is no latch. You can switch it off under <b>RC-28</b>.</li>
+      </ul>
+      <p>Letting go, unplugging the knob or clicking another program stops the transmission. If a TX press does nothing, a note under the RC-28 button says why, for example "Unlock TX first".</p>
     </div>
   </section>
 
@@ -121,7 +182,7 @@
         <li>Connect a <b>dummy load</b>, not an aerial, and turn <b>RF Power</b> right down.</li>
         <li>In the Transmit section, set <b>TX Audio</b> to <b>Radio Mic</b> or <b>PC Mic</b>. For PC Mic, press <b>Set LAN</b> if the app offers it, and check that <b>Mic In</b> moves when you speak. The radio may forget this setting when it restarts, so look for <b>Set LAN</b> each time.</li>
         <li>Click <b>TX Locked</b>, so that it reads <b>TX Unlocked</b>. It locks again every time the app starts.</li>
-        <li>Hold <b>PTT</b> or the <b>Space bar</b> to talk, and let go to stop. <b>MOX</b> stays on until you press it again.</li>
+        <li>Hold <b>PTT</b> or the <b>Space bar</b> to talk, and let go to stop. <b>MOX</b> stays on until you press it again. From version 0.1.7 the PTT button counts down the seconds left.</li>
         <li>Check that the radio itself returns to receive when you let go.</li>
       </ol>
       <h3>Antenna Tuner (from Version 0.1.5)</h3>
@@ -130,14 +191,15 @@
       <ul>
         <li>It repeats the stop command until the radio confirms it.</li>
         <li>It stops after three minutes, if the PC microphone stops or is unplugged, if the PC goes to sleep, or if the app's window crashes.</li>
+        <li>From version 0.1.7, clicking <b>TX Unlocked</b> to lock TX stops a transmission at once.</li>
         <li>If the link is lost while transmitting, a <b>red bar</b> tells you to check the radio. The app reconnects by itself to stop it.</li>
         <li>Every connection begins by telling the radio to stop.</li>
       </ul>
       <p><b>If you see the red bar, look at the radio.</b> If it still shows TX, switch it off at the radio or its power supply.</p>
       <p>You need the right licence to transmit on the air.</p>
       <figure style="max-width:28rem">
-        <img src="img/transmit.png" width="450" height="840" loading="lazy" alt="The Transmit section while transmitting: TX Unlocked at the top, power, SWR and ALC meters, and a red PTT button reading Release To Stop">
-        <figcaption>Holding PTT, on the simulated radio.</figcaption>
+        <img src="img/transmit.png" width="450" height="840" loading="lazy" alt="The Transmit section while transmitting: TX Unlocked at the top, power, SWR and ALC meters, and a red PTT button reading Release To Stop with 176 seconds left">
+        <figcaption>Holding PTT in version 0.1.7, on the simulated radio. The button counts down to the transmit timeout.</figcaption>
       </figure>
     </div>
   </section>
@@ -243,6 +305,13 @@
         <li><b>Lost link:</b> with a hand on the radio's power switch, hold PTT and pull the network cable. Does the radio stop by itself? If not, plug the cable back in. Does the app stop it? If it is still transmitting after 10 seconds, switch it off.</li>
         <li>Press <b>Save Report</b> before you close the app, and note what the radio did in each test.</li>
       </ol>
+      <h3>New in Version 0.1.7</h3>
+      <ol>
+        <li><b>RADE receive:</b> press RADE and tune to a RADE signal. 14.236 MHz is a common calling frequency. Does the meter reach Sync, and is the speech clear? Note the SNR it shows.</li>
+        <li><b>RADE transmit:</b> into a dummy load at low power, with TX Audio on PC Mic. Does the radio show power while you speak, and return to receive when you let go?</li>
+        <li><b>RC-28</b>, if you have one: do the knob, both buttons and the TX button work? Does unplugging it while transmitting stop the radio?</li>
+        <li><b>Lock while transmitting:</b> hold PTT and click <b>TX Unlocked</b>. Does the radio stop at once?</li>
+      </ol>
     </div>
   </section>
 
@@ -263,7 +332,8 @@
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Cerberus Systems. Provided as is, without warranty: see the <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/blob/main/LICENCE.md">licence</a>. Not affiliated with or endorsed by Xiegu or Radioddity. Xiegu and G7250 are trade marks of their owner.</p>
+    <p>© 2026 Cerberus Systems. Provided as is, without warranty: see the <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/blob/main/LICENCE.md">licence</a>. Not affiliated with or endorsed by Xiegu or Radioddity. Xiegu and G7250 are trade marks of their owner; Icom and RC-28 are trade marks of Icom Inc.</p>
+    <p>RADE mode uses the <a href="https://freedv.org/">FreeDV</a> project's RADE software and the <a href="https://opus-codec.org/">Opus</a> codec, both under BSD licences. Their notices, and those of the other open-source components in the app, are in the <a href="https://github.com/CerberusSolutions/G7250-Controller-Downloads/blob/main/THIRD-PARTY-NOTICES.txt">third-party notices</a>. FreeDV and Opus are not affiliated with this app and do not endorse it.</p>
     <p>Also from us: <a href="https://cerberussolutions.github.io/TRXController/">TRXController</a>, for the Whistler TRX scanners.</p>
   </div>
 </footer>
