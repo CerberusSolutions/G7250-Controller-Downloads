@@ -88,11 +88,11 @@
       </div>
       <p id="ver">Windows 10 and 11, 64-bit. Free for personal, non-commercial use.</p>
       <div class="callout">
-        <p><b>This is a test build, and it works with real G7250s.</b> Testers report that it connects, receives, shows the panadapter and waterfall, tunes, and changes mode and filter. <b>From version 0.1.4 you can also transmit.</b> We are still waiting for the first reports of transmitting from the app, so read <a href="#transmit">Before You Transmit</a> first. <b>Version 0.1.7 adds FreeDV RADE digital voice and the Icom RC-28 knob:</b> see <a href="#new-017">what is new</a>.</p>
+        <p><b>This is a test build, and it works with real G7250s.</b> Testers report that it connects, receives, shows the panadapter and waterfall, tunes, and changes mode and filter. <b>From version 0.1.4 you can also transmit.</b> We are still waiting for the first reports of transmitting from the app, so read <a href="#transmit">Before You Transmit</a> first. <b>Version 0.1.7 added FreeDV RADE digital voice and the Icom RC-28 knob. Versions 0.1.8 and 0.1.9 bring steadier receive audio and a sharper waterfall:</b> see <a href="#new-019">what is new</a>.</p>
       </div>
       <figure>
         <img src="img/hero.png" width="1980" height="1173" alt="G7250 Controller tuned to 14.074.000 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
-        <figcaption>Version 0.1.7 connected to the simulated radio.</figcaption>
+        <figcaption>Version 0.1.9 connected to the simulated radio.</figcaption>
       </figure>
     </div>
   </div>
@@ -109,6 +109,21 @@
         <div class="card"><h3>Works with Other Programs</h3><p>JTDX, Log4OM and other TCI programs can follow and tune the radio, and hear it. Receive only.</p></div>
       </div>
       <p>An amber <b>?</b> beside a control means the radio may ignore it. Reports on those are especially useful.</p>
+    </div>
+  </section>
+
+  <section id="new-019">
+    <div class="wrap">
+      <h2>New in Versions 0.1.8 and 0.1.9</h2>
+      <p>Both come from a tester's report from a real radio. <b>None of these changes has been tried on a real G7250 yet,</b> so please tell us how they go.</p>
+      <div class="grid">
+        <div class="card"><h3>Steadier Receive Audio (0.1.8)</h3><p>Receive audio no longer breaks up when the radio falls behind. That is the likely cause of the chuffing sound a tester heard with NR on.</p></div>
+        <div class="card"><h3>BUF Button (0.1.8)</h3><p><b>BUF</b> in the Receive section sets how much audio the PC keeps in hand, from 40 to 300 ms. Raise it if the sound breaks up. Lower it to hear the dial sooner.</p></div>
+        <div class="card"><h3>Sharper Waterfall (0.1.9)</h3><p>Carriers are narrower and stations close together are easier to tell apart. <b>Sharpness</b> in the Display panel sets how much, from 0 (off) to 10.</p></div>
+        <div class="card"><h3>Auto Level (0.1.9)</h3><p>The waterfall's colours and the spectrum's height follow the band by themselves. It is on to begin with. <b>Manual</b> in the Display panel gives the Contrast and Range sliders back.</p></div>
+      </div>
+      <p>Also in 0.1.8: the PC microphone is sent only when the app itself keyed the radio, and an antenna tune no longer switches RADE off. In 0.1.9 the waterfall and spectrum are no longer slightly blurred when Windows display scaling is 125 % or 150 %.</p>
+      <p><b>If the chuffing is still there,</b> press <b>Debug</b> and look at <b>Gaps</b>, which counts the times the PC ran out of audio. Then press <b>Save Report</b> and <a href="#report">send it to us</a>.</p>
     </div>
   </section>
 
@@ -186,7 +201,7 @@
         <li>Check that the radio itself returns to receive when you let go.</li>
       </ol>
       <h3>Antenna Tuner (from Version 0.1.5)</h3>
-      <p>Press <b>ATU</b> to put the antenna tuner in or out; hold it for one second to tune. Tuning transmits, so unlock TX first and use low power. Putting the tuner in and out works on a real radio; tell us how the tune itself goes.</p>
+      <p>Press <b>ATU</b> to put the antenna tuner in or out; hold it for one second to tune. Tuning transmits, so unlock TX first and use low power. Both work on a real radio: a tester held ATU, and the radio tuned and returned to receive by itself.</p>
       <h3>What the App Does to Protect You</h3>
       <ul>
         <li>It repeats the stop command until the radio confirms it.</li>
@@ -304,6 +319,11 @@
         <li><b>Microphones:</b> try Radio Mic, then PC Mic. Does each one reach the radio's power meter?</li>
         <li><b>Lost link:</b> with a hand on the radio's power switch, hold PTT and pull the network cable. Does the radio stop by itself? If not, plug the cable back in. Does the app stop it? If it is still transmitting after 10 seconds, switch it off.</li>
         <li>Press <b>Save Report</b> before you close the app, and note what the radio did in each test.</li>
+      </ol>
+      <h3>New in Versions 0.1.8 and 0.1.9</h3>
+      <ol>
+        <li><b>Receive audio:</b> listen with NR on. Has the chuffing gone? Try <b>BUF</b> at 100, then higher. Note what <b>Gaps</b> in Debug shows, and save a report.</li>
+        <li><b>Waterfall:</b> are signals sharper than before? Try <b>Sharpness</b> at 0, 5 and 10, and <b>Auto Level</b> against <b>Manual</b>. Tell us which you prefer.</li>
       </ol>
       <h3>New in Version 0.1.7</h3>
       <ol>
