@@ -88,11 +88,11 @@
       </div>
       <p id="ver">Windows 10 and 11, 64-bit. Free for personal, non-commercial use.</p>
       <div class="callout">
-        <p><b>This is a test build, and it works with real G7250s.</b> Testers report that it connects, receives, shows the panadapter and waterfall, tunes, and changes mode and filter. <b>From version 0.1.4 you can also transmit.</b> We are still waiting for the first reports of transmitting from the app, so read <a href="#transmit">Before You Transmit</a> first. <b>Version 0.1.7 added FreeDV RADE digital voice and the Icom RC-28 knob. Versions 0.1.8 and 0.1.9 bring steadier receive audio and a sharper waterfall:</b> see <a href="#new-019">what is new</a>.</p>
+        <p><b>This is a test build, and it works with real G7250s.</b> Testers report that it connects, receives, shows the panadapter and waterfall, tunes, and changes mode and filter. <b>From version 0.1.4 you can also transmit.</b> We are still waiting for the first reports of transmitting from the app, so read <a href="#transmit">Before You Transmit</a> first. <b>Version 0.1.7 added FreeDV RADE digital voice and the Icom RC-28 knob. Versions 0.1.8 and 0.1.9 brought steadier receive audio and a sharper waterfall. Version 0.1.10 adds a band plan strip:</b> see <a href="#new-0110">what is new</a>.</p>
       </div>
       <figure>
-        <img src="img/hero.png" width="1980" height="1173" alt="G7250 Controller tuned to 14.074.000 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, and transmit and receive controls on the right">
-        <figcaption>Version 0.1.9 connected to the simulated radio.</figcaption>
+        <img src="img/hero.png" width="1980" height="1173" alt="G7250 Controller tuned to 14.074.000 MHz: large frequency digits and an S-meter at the top, the panadapter above the waterfall, a coloured band plan strip along the frequency scale, VFO B at 7.050.000 MHz in its own box, and transmit and receive controls on the right">
+        <figcaption>Version 0.1.10 connected to the simulated radio, with the band plan strip under the spectrum and VFO B in its own box.</figcaption>
       </figure>
     </div>
   </div>
@@ -109,6 +109,22 @@
         <div class="card"><h3>Works with Other Programs</h3><p>JTDX, Log4OM and other TCI programs can follow and tune the radio, and hear it. Receive only.</p></div>
       </div>
       <p>An amber <b>?</b> beside a control means the radio may ignore it. Reports on those are especially useful.</p>
+    </div>
+  </section>
+
+  <section id="new-0110">
+    <div class="wrap">
+      <h2>New in Version 0.1.10</h2>
+      <p>From testers' feedback, with photos of the radio's own screen.</p>
+      <div class="grid">
+        <div class="card"><h3>Band Plan Strip</h3><p>A thin coloured band under the spectrum shows what each part of the band is for, as on the radio's screen. The header names the segment you are in, for example <b>20 m ● Digital</b>. Point at the strip for a segment's name and edges.</p></div>
+        <div class="card"><h3>Choose Your Plan</h3><p><b>Display › Band Plan</b> chooses <b>UK</b> (the RSGB plan, on to begin with), <b>US</b> (the plan the radio is supplied with), <b>File</b> (the radio's own <code>bandplan.ini</code>) or <b>Off</b>.</p></div>
+        <div class="card"><h3>The Other VFO in Its Own Box</h3><p>At the right of the header, as on the radio: its frequency, letter and mode. While Split is on it is marked TX in red. Click it to listen on that VFO.</p></div>
+        <div class="card"><h3>The Radio's Colours</h3><p>The mode sits on a blue badge, the filter shape is magenta, and the status readings are green. Everything else is as it was, in both themes.</p></div>
+      </div>
+      <div class="callout">
+        <p><b>The band plan is for reference only.</b> It never allows or stops a transmission, and the transmit limits in a loaded file are not read. Keeping to your licence and the band plan is up to you.</p>
+      </div>
     </div>
   </section>
 
@@ -165,7 +181,7 @@
       </ol>
       <p>RADE transmit follows the same rules as every other transmission: TX must be unlocked, and every safeguard below still applies.</p>
       <figure>
-        <img src="img/rade.png" width="1980" height="1173" loading="lazy" alt="G7250 Controller in RADE V2 on 14.236.000 MHz: the SNR meter beside the S-meter reads Sync at 18 dB with a callsign, and a narrow signal sits under the filter on the panadapter and waterfall">
+        <img src="img/rade.png" width="1980" height="1173" loading="lazy" alt="G7250 Controller in RADE V2 on 14.236.000 MHz: the SNR meter beside the S-meter reads Sync at 19 dB with a callsign, and a narrow signal sits under the filter on the panadapter and waterfall">
         <figcaption>RADE V2 in sync on a test signal from the simulated radio.</figcaption>
       </figure>
     </div>
@@ -319,6 +335,11 @@
         <li><b>Microphones:</b> try Radio Mic, then PC Mic. Does each one reach the radio's power meter?</li>
         <li><b>Lost link:</b> with a hand on the radio's power switch, hold PTT and pull the network cable. Does the radio stop by itself? If not, plug the cable back in. Does the app stop it? If it is still transmitting after 10 seconds, switch it off.</li>
         <li>Press <b>Save Report</b> before you close the app, and note what the radio did in each test.</li>
+      </ol>
+      <h3>New in Version 0.1.10</h3>
+      <ol>
+        <li><b>Band plan:</b> does the strip match the radio's own screen on the bands you use? If you load the radio's <code>bandplan.ini</code> with <b>File</b>, does it read correctly?</li>
+        <li><b>VFO box:</b> does the box show the other VFO's frequency and mode, and does clicking it swap VFOs on the radio?</li>
       </ol>
       <h3>New in Versions 0.1.8 and 0.1.9</h3>
       <ol>
